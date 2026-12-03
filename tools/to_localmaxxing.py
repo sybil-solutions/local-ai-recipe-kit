@@ -21,7 +21,7 @@ def main():
     sp, L, pr = s["speed"], s["launch"], s["probe"]
     c1 = (sp.get("decode") or {}).get("C1") or {}
     r0 = ((c1.get("rounds") or [{}])[0]) if isinstance(c1.get("rounds"), list) else {}
-    gpu = next((g for g in pr.get("gpus", []) if g.get("vendor") in ("nvidia", "intel", "amd")), {})
+    gpu = next((g for g in pr.get("gpus", []) if g.get("vendor") in ("nvidia", "intel", "amd", "apple")), {})
     pre = (sp.get("prefill") or {})
     run = {
         "model": s.get("target"),
